@@ -29,3 +29,12 @@ This is where each model is defined. Each model represents a SQL table. The prop
 * `ForeignKey` represents another model. If you want to reference an `Athlete` from a `Result`, use a `ForeignKey`. `on_delete` describes what happens to the current model when the model referenced by the `ForeignKey` is deleted. In order to best preserve records, this should default to `models.DO_NOTHING`.
 
 When Python prints an object (using `print()`), Python prints the memory reference to the object, not the object itself. Defining a `__str__` method returns what Python will print for the model instead of the memory reference.
+
+### serializers.py
+Here is where django exposes the model properties that are returned to the frontend. If you have a property on a model, it will probably be exposed unless it's secured information (like a password).
+
+### urls.py
+This defines the url endpoints to access backend data. Define a url using regex, then define the view that the url should point for. 
+
+### views.py
+Here, define the queries to be made against the database. Use the queryset to make the query against the database. Use a serializer to format the response. The response will be returned in `urls.py`
